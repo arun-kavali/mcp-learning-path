@@ -4,7 +4,7 @@ from prompt import user_goal_prompt
 from langgraph.prebuilt import create_react_agent
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_google_genai import ChatGoogleGenerativeAI
-from typing import Optional, Tuple, Any, Callable
+from typing import Optional, Any, Callable
 import asyncio
 
 cfg = RunnableConfig(recursion_limit=100)
