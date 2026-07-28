@@ -1,6 +1,6 @@
-langchain>=0.3.14
-langgraph>=0.2.10
-langchain-mcp-adapters>=0.3.1
-langchain-google-genai>=2.0.0
-streamlit>=1.40.0
-mcp>=2.0.0
+langchain
+langgraph==0.5.3
+langchain-mcp-adapters<0.2.0
+langchain-google-genai
+streamlit
+mcp==1.12.0
