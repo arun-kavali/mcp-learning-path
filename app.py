@@ -1,5 +1,12 @@
+import os
 import streamlit as st
 from utils import run_agent_sync
+
+def get_secret(key_name: str, default: str = "") -> str:
+    """Retrieve a secret from st.secrets or environment variables."""
+    if key_name in st.secrets:
+        return st.secrets[key_name]
+    return os.environ.get(key_name, default)
 
 st.set_page_config(page_title="MCP POC", page_icon="🤖", layout="wide")
 
@@ -19,12 +26,13 @@ if 'is_generating' not in st.session_state:
 st.sidebar.header("Configuration")
 
 # API Key input
-google_api_key = st.sidebar.text_input("Google API Key", type="password")
+google_api_key = st.sidebar.text_input("Google API Key", type="password", value=get_secret("GOOGLE_API_KEY"))
 
 # Pipedream URLs
 st.sidebar.subheader("Pipedream URLs")
 youtube_pipedream_url = st.sidebar.text_input("YouTube URL (Required)", 
-    placeholder="Enter your Pipedream YouTube URL")
+    placeholder="Enter your Pipedream YouTube URL",
+    value=get_secret("YOUTUBE_PIPEDREAM_URL"))
 
 # Secondary tool selection
 secondary_tool = st.sidebar.radio(
@@ -35,11 +43,13 @@ secondary_tool = st.sidebar.radio(
 # Secondary tool URL input
 if secondary_tool == "Drive":
     drive_pipedream_url = st.sidebar.text_input("Drive URL", 
-        placeholder="Enter your Pipedream Drive URL")
+        placeholder="Enter your Pipedream Drive URL",
+        value=get_secret("DRIVE_PIPEDREAM_URL"))
     notion_pipedream_url = None
 else:
     notion_pipedream_url = st.sidebar.text_input("Notion URL", 
-        placeholder="Enter your Pipedream Notion URL")
+        placeholder="Enter your Pipedream Notion URL",
+        value=get_secret("NOTION_PIPEDREAM_URL"))
     drive_pipedream_url = None
 
 # Quick guide before goal input
